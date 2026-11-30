@@ -23,7 +23,11 @@ public class Attack : MonoBehaviour
         GameEvents.OnWeaponChanged -= GetCurrentWeapon;
     }
 
-    
+    private void Awake()
+    {
+        currentBulletIndex = 7;
+    }
+
 
     private void Update()
     {
@@ -34,7 +38,7 @@ public class Attack : MonoBehaviour
     {
         if (currentWeapon.CompareTag("Uzi"))
         {
-            if (Input.GetMouseButton(0))
+            if (Input.GetMouseButton(0) && currentBulletIndex > 0)
             {
 
                 currentWeapon.GetComponent<ParticleSystem>().Play();
@@ -76,7 +80,7 @@ public class Attack : MonoBehaviour
 
             }
         }
-        if (Mouse.current.leftButton.wasPressedThisFrame)
+        if (Mouse.current.leftButton.wasPressedThisFrame && currentBulletIndex > 0)
         {
             
             currentWeapon.GetComponent<ParticleSystem>().Play();
