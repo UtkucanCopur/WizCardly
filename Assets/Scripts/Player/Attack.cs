@@ -80,7 +80,7 @@ public class Attack : MonoBehaviour
 
             }
         }
-        if (Mouse.current.leftButton.wasPressedThisFrame && currentBulletIndex > 0)
+        if (Mouse.current.leftButton.wasPressedThisFrame && currentBulletIndex > 0 && currentWeapon.tag != "Uzi")
         {
             
             currentWeapon.GetComponent<ParticleSystem>().Play();
@@ -131,7 +131,7 @@ public class Attack : MonoBehaviour
     
 
     
-    private void Reload()
+    public void Reload()
     {
         Debug.Log("Reloading");
         switch (currentWeapon.tag)

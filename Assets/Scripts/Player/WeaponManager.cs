@@ -6,7 +6,7 @@ public class WeaponManager : MonoBehaviour
     [SerializeField] private GameObject[] weaponArray;
     [SerializeField] private GameObject currentWeapon;
     [SerializeField] private GameObject lastWeapon;
-
+    [SerializeField] private Attack attack;
 
     private bool isSniperRifleOpen;
     private bool isUziOpen;
@@ -34,7 +34,7 @@ public class WeaponManager : MonoBehaviour
     private void Awake()
     {
         currentWeapon = weaponArray[0];
-        
+        attack = GetComponent<Attack>();
     }
 
     private void Update()
@@ -46,6 +46,7 @@ public class WeaponManager : MonoBehaviour
             currentWeapon = weaponArray[0];
             currentWeapon.SetActive(true);
             GameEvents.ChangeWeapon(currentWeapon);
+            attack.Reload();
         }
         if (Keyboard.current.digit2Key.wasPressedThisFrame && isSniperRifleOpen)
         {
@@ -54,7 +55,7 @@ public class WeaponManager : MonoBehaviour
             currentWeapon = weaponArray[1];
             currentWeapon.SetActive(true);
             GameEvents.ChangeWeapon(currentWeapon);
-
+            attack.Reload();
         }
         if (Keyboard.current.digit3Key.wasPressedThisFrame && isUziOpen)
         {
@@ -63,7 +64,7 @@ public class WeaponManager : MonoBehaviour
             currentWeapon = weaponArray[2];
             currentWeapon.SetActive(true);
             GameEvents.ChangeWeapon(currentWeapon);
-
+            attack.Reload();
         }
         if (Keyboard.current.digit4Key.wasPressedThisFrame && isBazookaOpen)
         {
@@ -72,7 +73,7 @@ public class WeaponManager : MonoBehaviour
             currentWeapon = weaponArray[3];
             currentWeapon.SetActive(true);
             GameEvents.ChangeWeapon(currentWeapon);
-
+            attack.Reload();
         }
         if (Keyboard.current.digit5Key.wasPressedThisFrame && isShotgunOpen)
         {
@@ -81,7 +82,7 @@ public class WeaponManager : MonoBehaviour
             currentWeapon = weaponArray[4];
             currentWeapon.SetActive(true);
             GameEvents.ChangeWeapon(currentWeapon);
-
+            attack.Reload();
         }
 
 

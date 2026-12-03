@@ -14,6 +14,11 @@ public class UIManager : MonoBehaviour
     [SerializeField] private PowerUpData[] powerUps;
     [SerializeField] private string[] currentPowerUps;
     [SerializeField] private GameObject mageEffect;
+    [SerializeField] private PlayerData playerData;
+
+    //UI
+    [SerializeField] private Image healthBar;
+    [SerializeField] private Image expBar;
 
 
 
@@ -23,6 +28,8 @@ public class UIManager : MonoBehaviour
         GameEvents.OnLevelUp += ButtonFrameSelector;
         GameEvents.OnButtonSelected += GetPowerUpName;
         GameEvents.OnMageEffectActive += OpenMageEffect;
+        GameEvents.OnPlayerGetHit += ChangeHealthBarValue;
+        GameEvents.OnExpChanged += ChangeExpBarValue;
     }
 
     private void OnDisable()
@@ -31,6 +38,33 @@ public class UIManager : MonoBehaviour
         GameEvents.OnLevelUp -= OpenLevelUpPanel;
         GameEvents.OnLevelUp -= ButtonFrameSelector;
         GameEvents.OnButtonSelected -= GetPowerUpName;
+        GameEvents.OnPlayerGetHit -= ChangeHealthBarValue;
+        GameEvents.OnExpChanged -= ChangeExpBarValue;
+    }
+
+    private void Awake()
+    {
+        expBar.fillAmount = 0f;
+    }
+
+
+    private void ChangeHealthBarValue(float amount)
+    {
+        
+        healthBar.fillAmount = amount;
+    }
+
+    private void ChangeExpBarValue(float amount)
+    {
+        playerData.exp += amount;
+
+        playerData.exp = Mathf.Clamp(
+            playerData.exp,
+            0,
+            playerData.maxExp
+        );
+
+        expBar.fillAmount = playerData.exp / playerData.maxExp;
     }
 
     private void OpenMageEffect()

@@ -15,6 +15,8 @@ public class GameEvents : MonoBehaviour
     public static event Action OnShotgunOpen;
     public static event Action OnMageEffectActive;
     public static event Action OnEnemyDied;
+    public static event Action<float> OnPlayerGetHit;
+    public static event Action<float> OnExpChanged;
 
 
 
@@ -33,6 +35,8 @@ public class GameEvents : MonoBehaviour
 
 
 
+    public static void ExpChanged(float amount) {  OnExpChanged?.Invoke(amount);  }
+    public static void PlayerGetHit(float amount) { OnPlayerGetHit?.Invoke(amount); }
     public static void EnemyDied() { OnEnemyDied?.Invoke(); }
     public static void OpenShotgun() { OnShotgunOpen?.Invoke(); }
     public static void MageEffectActive() { OnMageEffectActive?.Invoke(); }

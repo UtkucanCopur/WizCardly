@@ -26,6 +26,11 @@ public class PlayerStatManager : MonoBehaviour, IDamageable
         if (cam == null) 
             cam = Camera.main;
         volume.profile.TryGet(out vignette);
+        GameEvents.PlayerGetHit(playerData.maxHealth);
+        playerData.health = playerData.maxHealth;
+        playerData.exp = 0;
+        GameEvents.ExpChanged(0);
+        
     }
 
 
@@ -33,6 +38,8 @@ public class PlayerStatManager : MonoBehaviour, IDamageable
     public void TakeDamage(float damage)
     {
         playerData.health -= damage;
+        playerData.health = Mathf.Clamp(playerData.health, 0f, playerData.maxHealth);
+        GameEvents.PlayerGetHit(playerData.health / playerData.maxHealth);
     }
 
 
@@ -53,6 +60,7 @@ public class PlayerStatManager : MonoBehaviour, IDamageable
     private void GainExp(float amount)
     {
         playerData.exp += amount * playerData.expMultiplier;
+        GameEvents.ExpChanged(playerData.exp);
         CheckExp();
     }
     private void CheckExp()
@@ -60,6 +68,7 @@ public class PlayerStatManager : MonoBehaviour, IDamageable
         if (playerData.exp >= playerData.maxExp)
         {
             GameEvents.LevelUp();
+            GameEvents.ExpChanged(0);
             playerData.exp = 0;
             playerData.maxExp += 20;
         }

@@ -1,5 +1,6 @@
 using UnityEngine;
 using UnityEngine.InputSystem;
+using UnityEngine.InputSystem.XR;
 
 public class Movement : MonoBehaviour
 {
@@ -7,7 +8,9 @@ public class Movement : MonoBehaviour
     [SerializeField] private CharacterController characterController;
     [SerializeField] private float speed;
     [SerializeField] private bool isGrounded;
+    [SerializeField] private Vector3 velocity;
 
+    [SerializeField] private readonly float gravity = -9.81f;
     private void Awake()
     {
         if (characterController == null)
@@ -23,6 +26,7 @@ public class Movement : MonoBehaviour
     void Update()
     {
         PlayerMove();
+        
     }
 
 
@@ -34,14 +38,23 @@ public class Movement : MonoBehaviour
         Vector3 move = transform.right * horizontal +
                        transform.forward * vertical;
 
-        characterController.Move(move * playerData.speed * Time.deltaTime);
+        // Yer çekimi
+        if (characterController.isGrounded && velocity.y < 0)
+        {
+            velocity.y = -2f;
+        }
 
-        
+        velocity.y += gravity * Time.deltaTime;
 
+        // Yatay ve dikey hareketi birleştir
+        Vector3 finalMove = move * playerData.speed;
+        finalMove.y = velocity.y;
 
+        characterController.Move(finalMove * Time.deltaTime);
     }
-
     
+
+
 
 
 
