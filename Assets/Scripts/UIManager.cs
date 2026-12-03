@@ -30,6 +30,7 @@ public class UIManager : MonoBehaviour
         GameEvents.OnMageEffectActive += OpenMageEffect;
         GameEvents.OnPlayerGetHit += ChangeHealthBarValue;
         GameEvents.OnExpChanged += ChangeExpBarValue;
+        GameEvents.OnLevelUp += ExpBarZero;
     }
 
     private void OnDisable()
@@ -40,6 +41,7 @@ public class UIManager : MonoBehaviour
         GameEvents.OnButtonSelected -= GetPowerUpName;
         GameEvents.OnPlayerGetHit -= ChangeHealthBarValue;
         GameEvents.OnExpChanged -= ChangeExpBarValue;
+        GameEvents.OnLevelUp -= ExpBarZero;
     }
 
     private void Awake()
@@ -52,6 +54,12 @@ public class UIManager : MonoBehaviour
     {
         
         healthBar.fillAmount = amount;
+    }
+
+    private void ExpBarZero()
+    {
+        playerData.exp = 0;
+        expBar.fillAmount = 0f;
     }
 
     private void ChangeExpBarValue(float amount)

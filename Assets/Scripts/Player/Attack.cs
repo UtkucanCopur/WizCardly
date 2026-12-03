@@ -12,6 +12,10 @@ public class Attack : MonoBehaviour
     [SerializeField] private PlayerData playerData;
     [SerializeField] private GameObject bazookaRocket;
 
+    private float nextFireTime = 0f;
+
+    [SerializeField] private float fireRate = 0.1f;
+
 
     private void OnEnable()
     {
@@ -38,48 +42,47 @@ public class Attack : MonoBehaviour
     {
         if (currentWeapon.CompareTag("Uzi"))
         {
-            if (Input.GetMouseButton(0) && currentBulletIndex > 0)
+            if (Input.GetMouseButton(0) &&
+                currentBulletIndex > 0 &&
+                Time.time >= nextFireTime)
             {
+                nextFireTime = Time.time + fireRate;
 
                 currentWeapon.GetComponent<ParticleSystem>().Play();
-                Ray ray = new Ray(fpsCamera.transform.position, fpsCamera.transform.forward);
+
+                Ray ray = new Ray(
+                    fpsCamera.transform.position,
+                    fpsCamera.transform.forward
+                );
+
                 currentBulletIndex--;
+
                 if (Physics.Raycast(ray, out RaycastHit hit, range))
                 {
                     Debug.Log($"vurulan obje {hit.collider.name}");
+
                     if (hit.collider.TryGetComponent<IDamageable>(out IDamageable damageable) &&
                         hit.collider.TryGetComponent<EffectManager>(out EffectManager effectManager))
                     {
                         damageable.TakeDamage(playerData.damage);
-                        string currentBulletType = currentWeapon.GetComponent<BulletManager>().GetBulletType();
+
+                        string currentBulletType = currentWeapon
+                            .GetComponent<BulletManager>()
+                            .GetBulletType();
+
                         effectManager.HitEffect(currentBulletType);
-                        if (currentWeapon.CompareTag("Bazooka"))
-                        {
-                            bazookaRocket.SetActive(true);
-                            bazookaRocket.transform.position = hit.collider.transform.position;
-                            Invoke("CloseRocket", 1f);
-                            Collider[] enemies = Physics.OverlapSphere(hit.transform.position, 5f);
-                            foreach (Collider c in enemies)
-                            {
-                                if (c.TryGetComponent<EffectManager>(out EffectManager manager))
-                                {
-                                    manager.HitEffect(currentBulletType);
-                                    Debug.Log("efekt uygulandı" + c.name);
-                                }
-                            }
-                        }
                     }
                 }
+
                 if (currentBulletIndex <= 0)
                 {
                     Invoke("Reload", 2f);
                 }
 
-
                 Debug.Log("attack");
-
             }
         }
+
         if (Mouse.current.leftButton.wasPressedThisFrame && currentBulletIndex > 0 && currentWeapon.tag != "Uzi")
         {
             

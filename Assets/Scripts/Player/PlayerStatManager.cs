@@ -1,6 +1,7 @@
 using UnityEngine;
 using UnityEngine.Rendering;
 using UnityEngine.Rendering.Universal;
+using UnityEngine.SceneManagement;
 
 public class PlayerStatManager : MonoBehaviour, IDamageable
 {
@@ -29,6 +30,7 @@ public class PlayerStatManager : MonoBehaviour, IDamageable
         GameEvents.PlayerGetHit(playerData.maxHealth);
         playerData.health = playerData.maxHealth;
         playerData.exp = 0;
+        playerData.expMultiplier = 1f;
         GameEvents.ExpChanged(0);
         
     }
@@ -40,6 +42,8 @@ public class PlayerStatManager : MonoBehaviour, IDamageable
         playerData.health -= damage;
         playerData.health = Mathf.Clamp(playerData.health, 0f, playerData.maxHealth);
         GameEvents.PlayerGetHit(playerData.health / playerData.maxHealth);
+        if (playerData.health <= 0f) 
+            SceneManager.LoadScene(0);
     }
 
 

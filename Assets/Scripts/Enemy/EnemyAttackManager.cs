@@ -42,7 +42,7 @@ public class EnemyAttackManager : MonoBehaviour
         switch(enemyType)
         {
             case EnemyTypes.ALIEN:
-                player.GetComponent<PlayerStatManager>().TakeDamage(5);
+                
                 AttackStart();
                 break;
             case EnemyTypes.MINATOUR:
@@ -68,6 +68,8 @@ public class EnemyAttackManager : MonoBehaviour
         //playerStatManager.ChangeExpValue(10);
         //playerStatManager.ChangeDamageValue(10,false);
     }
+
+    public void AlienAttackPower() => player.GetComponent<PlayerStatManager>().TakeDamage(5);
 
     public void MinatourAttackPower()
     {

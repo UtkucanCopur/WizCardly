@@ -14,8 +14,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::PlayerData
   maxHealth: 100
   health: 100
-  speed: 5
+  speed: 3
   maxExp: 100
   exp: 0
-  expMultiplier: 1.2
+  expMultiplier: 1
   damage: 10
