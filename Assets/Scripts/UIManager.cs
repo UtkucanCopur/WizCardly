@@ -86,10 +86,17 @@ public class UIManager : MonoBehaviour
 
     private void OpenLevelUpPanel()
     {
-        Time.timeScale = 0f;
+        Invoke("UnlockCursor", 1f);
+        
         levelUpPanel.SetActive(true);
+    }
+
+    private void UnlockCursor()
+    {
         Cursor.lockState = CursorLockMode.Confined;
         Cursor.visible = true;
+        Time.timeScale = 0f;
+
     }
 
     private void ButtonFrameSelector()

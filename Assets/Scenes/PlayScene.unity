@@ -213725,7 +213725,7 @@ MonoBehaviour:
   - PowerUpType: Gun
     Frame: {fileID: 21300000, guid: fd20519c4458bfa47ab4ae81042dbe56, type: 3}
     PowerUpImage: {fileID: 21300000, guid: 5bbfae13329cc1d43909e2304d3eb945, type: 3}
-    PowerUpInfo: Get bazooka with fire rockets
+    PowerUpInfo: Get bazooka with void rockets
     PowerUpIndex: 7
     methodName: GetBazooka
   - PowerUpType: Gun
